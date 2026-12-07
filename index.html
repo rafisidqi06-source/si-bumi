@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuk, Jaga Bumi!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ceria, hangat, mengajak — seperti kakak pembimbing yang ramah
+   IDEA: buku petualangan bergambar dengan maskot Si Bumi sebagai pemandu
+   PICTURE: Si Bumi yang kegerahan melayang di atas bukit, matahari, awan, termometer
+   COLOUR and TYPE: langit biru, kuning matahari, koral; Fredoka + Nunito
+   LAYOUT: hero poster penuh, lalu halaman-halaman: video, materi, Canva, kuis */
+:root{color-scheme:light dark;
+--sky:light-dark(#8fd3f4,#22264a);--sky2:light-dark(#c9ecfb,#2e3360);
+--bg:light-dark(#fffaf0,#1b1e3b);--card:light-dark(#ffffff,#272b52);
+--ink:light-dark(#23305a,#f3f1ff);--soft:light-dark(#566189,#c3c4e6);
+--sun:#ffc93c;--coral:#ff7a59;--grass:light-dark(#7cc77a,#3f7d52);--grass2:light-dark(#5fae64,#336b45);
+--blue:#4a9fe0;--line:light-dark(#23305a,#0f1130);--shadow:light-dark(#23305a,#0c0e26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px Fredoka,sans-serif;text-decoration:none;margin-right:auto}
+.logo svg{width:38px;height:38px}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{font:600 16px Fredoka,sans-serif;text-decoration:none;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--card)}
+/* buttons */
+.btn{font:600 18px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 24px;border-radius:18px;border:3px solid var(--line);background:var(--sun);color:#23305a;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+/* hero */
+.hero{background:linear-gradient(var(--sky),var(--sky2));position:relative;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.tag{display:inline-block;font:600 15px Fredoka,sans-serif;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;margin-bottom:16px}
+.hero p.lead{font-size:19px;color:var(--soft);margin:18px 0 26px;max-width:32em}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.scene{width:100%;aspect-ratio:1.1;max-height:520px}
+.scene svg{width:100%;height:100%;display:block;overflow:visible}
+.hills{display:block;width:100%;height:90px;margin-top:-6px}
+.float{animation:bob 4s ease-in-out infinite}
+.drift{animation:drift 14s linear infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes drift{from{transform:translateX(-30px)}50%{transform:translateX(30px)}to{transform:translateX(-30px)}}
+@media(prefers-reduced-motion:reduce){.float,.drift{animation:none}html{scroll-behavior:auto}}
+/* section heads */
+.head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--soft);max-width:36em;margin-top:8px}
+.green{background:var(--grass)}
+.green h2,.green .head p{color:#14361c}
+:root[data-theme=dark] .green h2,:root[data-theme=dark] .green .head p{color:#eafbe8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .green h2,:root:not([data-theme=light]) .green .head p{color:#eafbe8}}
+/* video TV */
+.tv{background:var(--coral);border:4px solid var(--line);border-radius:34px;padding:clamp(12px,2vw,22px);box-shadow:0 10px 0 var(--shadow);position:relative}
+.tv video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;border:3px solid var(--line);background:#2b2d4f}
+.tv::before,.tv::after{content:"";position:absolute;top:-38px;width:6px;height:44px;background:var(--line);border-radius:4px}
+.tv::before{left:44%;transform:rotate(-24deg)}.tv::after{left:54%;transform:rotate(24deg)}
+.chap{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chap button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:8px 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.chap button b{font-family:Nunito;font-size:14px;color:var(--soft);white-space:nowrap}
+.chap button[aria-current=true]{background:var(--sun);color:#23305a}
+.chap button[aria-current=true] b{color:#23305a}
+/* materi */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:600 18px Fredoka,sans-serif;min-height:50px;padding:8px 22px;border-radius:999px;border:3px solid var(--line);background:#fff;color:#23305a;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sun);box-shadow:0 4px 0 var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.stk{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 0 var(--shadow)}
+.stk:nth-child(odd){transform:rotate(-1deg)}.stk:nth-child(even){transform:rotate(1deg)}
+.num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;color:#fff;border:3px solid var(--line)}
+.stk p{color:var(--soft);font-size:16px;flex:1}
+.stk button{align-self:flex-start;font:700 15px Nunito,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+.cw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-bottom:28px}
+.cw .stk{transform:none;flex-direction:row;align-items:center;gap:16px}
+.cw svg{width:72px;height:72px;flex:none}
+/* canva board */
+.board{background:#3f6b4e;border:10px solid #b9824f;border-radius:28px;padding:clamp(10px,2vw,18px);box-shadow:0 10px 0 var(--shadow);position:relative}
+.board::before,.board::after{content:"";position:absolute;top:-22px;width:90px;height:30px;background:rgba(255,201,60,.85);border-radius:4px}
+.board::before{left:8%;transform:rotate(-6deg)}.board::after{right:8%;transform:rotate(5deg)}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#2f5640}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.open{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff}
+.open div{display:grid;gap:14px;justify-items:center}
+.open h3{font-size:clamp(22px,3vw,32px)}
+.open p{color:#d9efdd;max-width:28em}
+.chalk{margin-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:#eaf7ec;font-size:15px}
+.chalk a{color:#fff;font-weight:800}
+/* quiz */
+.quiz{background:var(--card);border:4px solid var(--line);border-radius:32px;padding:clamp(18px,3vw,36px);box-shadow:0 10px 0 var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pill{font:600 15px Fredoka,sans-serif;background:var(--sun);color:#23305a;border:2px solid var(--line);border-radius:999px;padding:3px 14px}
+.stars{display:flex;gap:4px}
+.stars svg{width:28px;height:28px}
+.qq{font:600 clamp(22px,2.6vw,30px)/1.2 Fredoka,sans-serif;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{font:700 17px Nunito,sans-serif;text-align:left;display:flex;gap:12px;align-items:center;min-height:62px;padding:10px 14px;border-radius:18px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 17px Fredoka,sans-serif;background:var(--sky2);color:#23305a;border:2px solid var(--line)}
+.opt:hover:not(:disabled){background:var(--sky2)}
+.opt.ok{background:#bdeebb;color:#14361c}.opt.ok span{background:#5fae64;color:#fff}
+.opt.no{background:#ffd2c6;color:#6b1d0b}.opt.no span{background:var(--coral);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:18px;padding:14px 18px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e1f7e0;color:#14361c;border:3px solid #5fae64}
+.fb.no{background:#ffe9e2;color:#6b1d0b;border:3px solid var(--coral)}
+.qnav{margin-top:20px;display:flex;justify-content:flex-end}
+.mascot{text-align:center}
+.mascot svg{width:100%;max-width:200px}
+.mascot p{font:600 18px Fredoka,sans-serif;margin-top:6px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.done{text-align:center;display:grid;gap:14px;justify-items:center}
+.big{font:700 clamp(48px,8vw,80px)/1 Fredoka,sans-serif;color:var(--coral)}
+footer{background:var(--line);color:#e8e9ff;text-align:center;font-size:15px}
+footer .band{padding-block:28px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scene{max-height:380px;order:-1}.quiz{grid-template-columns:1fr}.mascot{order:-1}.mascot svg{max-width:130px}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.links a{padding:6px 10px;font-size:15px}.tv::before,.tv::after{display:none}.stk:nth-child(n){transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="earth" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="92" fill="#4a9fe0" stroke="#23305a" stroke-width="6"/>
+<path d="M40 60c18-14 40-10 48 4s-6 26-20 30-18 22-34 16S22 74 40 60zM118 30c20 2 40 18 44 36s-12 18-24 14-22 6-30-6 0-46 10-44zM120 130c14-6 34-2 38 10s-10 30-26 32-30-8-28-20 4-16 16-22z" fill="#7cc77a" stroke="#23305a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M30 110a72 72 0 0 0 130 40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+<circle cx="74" cy="100" r="9" fill="#23305a"/><circle cx="126" cy="100" r="9" fill="#23305a"/>
+<circle cx="77" cy="97" r="3" fill="#fff"/><circle cx="129" cy="97" r="3" fill="#fff"/>
+<ellipse cx="60" cy="122" rx="11" ry="7" fill="#ff8aa0" opacity=".8"/><ellipse cx="140" cy="122" rx="11" ry="7" fill="#ff8aa0" opacity=".8"/>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z" stroke="#23305a" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="cloud" viewBox="0 0 120 60"><path d="M24 54h76a18 18 0 0 0 0-36 26 26 0 0 0-48-6 18 18 0 0 0-28 22A10 10 0 0 0 24 54z" fill="#fff" stroke="#23305a" stroke-width="4" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<nav aria-label="Menu utama"><div class="wrap">
+<a class="logo" href="#top"><svg><use href="#earth"/></svg>Si Bumi</a>
+<div class="links"><a href="#video">Video</a><a href="#materi">Materi</a><a href="#canva">Canva</a><a href="#kuis">Kuis</a></div>
+</div></nav>
+
+<header class="band hero" id="top">
+<div class="wrap">
+<div>
+<span class="tag">Materi IPA SMP</span>
+<h1>Yuk, jaga Bumi dari perubahan iklim!</h1>
+<p class="lead">Halo! Aku Si Bumi. Akhir-akhir ini aku sering kepanasan. Ayo nonton animasinya, baca materinya, lalu uji dirimu lewat kuis seru.</p>
+<div class="acts"><a class="btn" href="#video">Tonton video</a><a class="btn alt" href="#kuis">Mulai kuis</a></div>
+</div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 520 470">
+<g class="drift"><use href="#cloud" x="20" y="50" width="130" height="65"/></g>
+<g class="drift" style="animation-delay:-6s"><use href="#cloud" x="380" y="140" width="110" height="55"/></g>
+<g transform="translate(410 60)"><g stroke="#e7a90f" stroke-width="7" stroke-linecap="round"><path d="M0-62v-16M0 62v16M-62 0h-16M62 0h16M-44-44l-11-11M44 44l11 11M-44 44l-11 11M44-44l11-11"/></g><circle r="44" fill="#ffc93c" stroke="#23305a" stroke-width="5"/><circle cx="-14" cy="-6" r="5" fill="#23305a"/><circle cx="14" cy="-6" r="5" fill="#23305a"/><path d="M-12 12q12 10 24 0" fill="none" stroke="#23305a" stroke-width="4" stroke-linecap="round"/></g>
+<g class="float">
+<ellipse cx="250" cy="430" rx="110" ry="14" fill="#23305a" opacity=".15"/>
+<use href="#earth" x="130" y="130" width="240" height="240"/>
+<path d="M226 266q24 -14 48 0" fill="none" stroke="#23305a" stroke-width="6" stroke-linecap="round"/>
+<path d="M352 170c0 12-8 20-8 26a8 8 0 0 0 16 0c0-6-8-14-8-26z" fill="#8fd3f4" stroke="#23305a" stroke-width="4"/>
+</g>
+<g transform="translate(70 200)"><rect x="-14" y="0" width="28" height="150" rx="14" fill="#fff" stroke="#23305a" stroke-width="5"/><rect x="-6" y="28" width="12" height="120" rx="6" fill="#ff7a59"/><circle cy="166" r="24" fill="#ff7a59" stroke="#23305a" stroke-width="5"/><g stroke="#23305a" stroke-width="3"><path d="M14 30h10M14 60h10M14 90h10M14 120h10"/></g></g>
+</svg>
+</div>
+</div>
+<svg class="hills" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q180 0 360 40T720 36T1080 30T1440 44V90H0z" fill="var(--grass)"/><path d="M0 70Q240 40 520 66T1040 60T1440 64V90H0z" fill="var(--bg)"/></svg>
+</header>
+
+<section class="band" id="video" aria-labelledby="vt">
+<div class="wrap">
+<div class="head"><div><h2 id="vt">Tonton animasinya</h2><p>Video 7 menit tentang aktivitas manusia beradaptasi dengan dampak perubahan iklim. Klik bab di bawah untuk loncat ke bagian tertentu.</p></div></div>
+<div class="tv"><video id="vid" controls preload="metadata" playsinline poster="poster.jpg"><source src="video.mp4" type="video/mp4">Browser-mu belum bisa memutar video ini.</video></div>
+<div class="chap" id="chap"></div>
+</div>
+</section>
+
+<section class="band green" id="materi" aria-labelledby="mt">
+<div class="wrap">
+<div class="head"><div><h2 id="mt">Kenalan dulu, yuk!</h2><p>Ringkasan isi video. Setiap kartu punya tombol untuk langsung menonton bagiannya.</p></div></div>
+<div class="cw">
+<div class="stk"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#c9ecfb" stroke="#23305a" stroke-width="4"/><circle cx="52" cy="28" r="10" fill="#ffc93c" stroke="#23305a" stroke-width="3"/><use href="#cloud" x="12" y="34" width="44" height="22"/></svg><div><h3>Cuaca</h3><p>Keadaan udara di wilayah sempit dan dalam waktu singkat, misalnya hari ini di kotamu.</p></div></div>
+<div class="stk"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe8a8" stroke="#23305a" stroke-width="4"/><use href="#earth" x="16" y="16" width="48" height="48"/></svg><div><h3>Iklim</h3><p>Rata-rata cuaca di wilayah luas dalam waktu lama. Perubahan iklim berarti suhu dan curah hujan ikut berubah.</p></div></div>
+</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="cards" role="tabpanel"></div>
+</div>
+</section>
+<svg class="hills" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-1px;height:50px;transform:scaleY(-1)"><path d="M0 0H1440V30Q1080 60 720 30T0 34z" fill="var(--grass)"/></svg>
+
+<section class="band" id="canva" aria-labelledby="ct">
+<div class="wrap">
+<div class="head"><div><h2 id="ct">Papan materi Canva</h2><p>Slide pelengkap dari Canva. Buka untuk melihat versi lengkapnya.</p></div></div>
+<div class="board">
+<div class="frame" id="frame">
+<div class="open"><div>
+<svg width="84" height="84" viewBox="0 0 200 200" aria-hidden="true"><use href="#earth"/></svg>
+<h3>Materi slide siap dibuka</h3>
+<p>Desain Canva akan terbuka di tab baru, jadi kamu bisa melihat setiap halamannya dengan jelas.</p>
+<a class="btn" href="https://www.canva.com/design/DAHcNTkozUE/ex2yAuN60FRuHbjNKoJe7g/view" target="_blank" rel="noopener">Buka di Canva</a>
+</div></div>
+</div>
+<div class="chalk"><span>Sumber: desain Canva guru</span><a href="https://www.canva.com/design/DAHcNTkozUE/ex2yAuN60FRuHbjNKoJe7g/view" target="_blank" rel="noopener">Buka layar penuh</a></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="kuis" aria-labelledby="qt" style="padding-top:0">
+<div class="wrap">
+<div class="head"><div><h2 id="qt">Kuis Si Bumi</h2><p>Jawab pertanyaannya dan kumpulkan bintang. Semangat!</p></div></div>
+<div class="quiz">
+<div id="qbox"></div>
+<div class="mascot" aria-live="polite"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#earth" x="0" y="0" width="200" height="200"/><path id="mouth" d="M80 140q20 18 40 0" fill="none" stroke="#23305a" stroke-width="6" stroke-linecap="round"/></svg><p id="say">Ayo mulai!</p></div>
+</div>
+<p class="note">Contoh kuis, 5 soal diambil dari isi video. Soal lengkap bisa ditambahkan nanti.</p>
+</div>
+</section>
+
+<footer><div class="band"><div class="wrap">Si Bumi · Media belajar IPA SMP: Perubahan Iklim</div></div></footer>
+
+<script>
+{
+const vid=document.getElementById('vid');
+const CH=[["Pembuka",0],["Cuaca & iklim",46],["Tanda di Indonesia",84],["4 penyebab",96],["6 dampak",120],["7 aksi kita",270],["Penutup",400]];
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const chap=document.getElementById('chap');
+chap.innerHTML=CH.map((c,i)=>`<button data-t="${c[1]}">${c[0]} <b>${fmt(c[1])}</b></button>`).join('');
+const seek=t=>{vid.currentTime=t;document.getElementById('video').scrollIntoView();const p=vid.play();if(p)p.catch(()=>{})};
+chap.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.t)});
+const mark=()=>{const t=vid.currentTime;let k=0;CH.forEach((c,i)=>{if(t>=c[1])k=i});chap.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===k))};
+vid.addEventListener('timeupdate',mark);mark();
+
+const COL=['#e8604c','#f39a3d','#4a9fe0','#5fae64','#9b7fd6','#a8724a','#2fb3a6'];
+const M={
+penyebab:{name:"4 Penyebab",items:[
+["Industri & bahan bakar fosil","Asap pabrik dan kendaraan melepas gas rumah kaca yang memerangkap panas.",96],
+["Pertanian & peternakan","Sawah dan hewan ternak juga menghasilkan gas yang menghangatkan Bumi.",102],
+["Penebangan hutan","Pohon penyerap karbon berkurang, jadi udara makin panas.",108],
+["Letusan gunung berapi","Abu dan gas dari gunung bisa ikut mengubah iklim.",114]]},
+dampak:{name:"6 Dampak",items:[
+["Suhu panas & cuaca ekstrem","Badai, banjir, dan longsor jadi lebih sering terjadi.",126],
+["Kekeringan & krisis air","Sumur menyusut, tanah retak, tanaman sulit tumbuh.",155],
+["Air laut naik & menghangat","Banjir rob mengancam rumah di pesisir dan pulau kecil.",180],
+["Keanekaragaman hayati turun","Hewan dan tumbuhan kesulitan bertahan di habitatnya.",204],
+["Risiko penyakit meningkat","Nyamuk berkembang biak, penyakit lebih mudah menyebar.",228],
+["Kemiskinan & evakuasi","Tangkapan ikan sedikit, harga pangan naik, warga mengungsi.",246]]},
+aksi:{name:"7 Aksi Kita",items:[
+["Menanam pohon","Pohon menyerap karbon dan membuat lingkungan sejuk.",276],
+["Membuat biopori","Lubang kecil di tanah membantu air hujan meresap.",294],
+["PHBS","Perilaku Hidup Bersih dan Sehat: cuci tangan, buang sampah pada tempatnya.",312],
+["Apotek hidup","Menanam tanaman obat di halaman rumah atau sekolah.",330],
+["Memanen air hujan","Menampung air hujan untuk dipakai saat kemarau.",348],
+["Membuat kompos","Mengolah sampah organik jadi pupuk alami.",366],
+["Sumur resapan","Mengalirkan air hujan dari atap agar meresap ke tanah.",384]]}};
+const tabs=document.getElementById('tabs'),cards=document.getElementById('cards');
+tabs.innerHTML=Object.entries(M).map(([k,v])=>`<button role="tab" data-k="${k}" id="tab-${k}">${v.name}</button>`).join('');
+const show=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));cards.setAttribute('aria-labelledby','tab-'+k);
+cards.innerHTML=M[k].items.map((it,i)=>`<article class="stk"><div class="num" style="background:${COL[i]}">${i+1}</div><h3>${it[0]}</h3><p>${it[1]}</p><button data-t="${it[2]}">Lihat di video (${fmt(it[2])})</button></article>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+cards.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)seek(+b.dataset.t)});
+show('penyebab');
+
+if(!/claude|anthropic/i.test(location.hostname)){
+document.getElementById('frame').innerHTML='<iframe loading="lazy" allowfullscreen allow="fullscreen" title="Materi Canva" src="https://www.canva.com/design/DAHcNTkozUE/ex2yAuN60FRuHbjNKoJe7g/view?embed"></iframe>';}
+
+const Q=[
+["Manakah yang termasuk penyebab perubahan iklim?",["Menanam pohon","Membuat biopori","Penebangan hutan","Memanen air hujan"],2,"Penebangan hutan mengurangi pohon yang menyerap karbon, jadi Bumi makin panas."],
+["Kenaikan permukaan air laut dapat menyebabkan apa?",["Banjir rob","Suhu udara menurun drastis","Hutan bertambah luas","Lahan pertanian bertambah"],0,"Air laut yang naik bisa masuk ke daratan pesisir dan menyebabkan banjir rob."],
+["Tindakan apa yang membantu penyerapan air ke dalam tanah?",["Membakar sampah","Membuat biopori","Menebang pohon","Memakai pupuk kimia berlebihan"],1,"Biopori membantu air hujan meresap ke dalam tanah."],
+["Apa perbedaan cuaca dan iklim?",["Cuaca terjadi bertahun-tahun, iklim hanya sehari","Keduanya sama persis","Iklim hanya terjadi saat hujan","Cuaca: wilayah sempit dan singkat; iklim: wilayah luas dan lama"],3,"Cuaca itu sempit dan singkat, sedangkan iklim luas dan berlangsung lama."],
+["Salah satu tanda perubahan iklim di Indonesia adalah...",["Jumlah pulau bertambah","Pola curah hujan berubah","Suhu udara terus turun","Musim hujan hilang selamanya"],1,"Tiga tandanya: suhu meningkat, muka air laut naik, dan pola curah hujan berubah."]];
+const qbox=document.getElementById('qbox'),say=document.getElementById('say'),mouth=document.getElementById('mouth');
+const face=m=>mouth.setAttribute('d',m==='sad'?'M80 150q20 -14 40 0':m==='wow'?'M84 138q16 26 32 0z':'M80 140q20 18 40 0');
+let n=0,score=0,res=[];
+const stars=()=>`<div class="stars" aria-label="${score} bintang">${Q.map((_,i)=>`<svg fill="${res[i]===true?'#ffc93c':res[i]===false?'#d7d9e6':'none'}"><use href="#star"/></svg>`).join('')}</div>`;
+const draw=()=>{
+if(n>=Q.length){face(score>=4?'wow':score>=2?'smile':'sad');say.textContent=score>=4?'Hebat, kamu sahabat Bumi!':score>=2?'Bagus, terus belajar ya!':'Tak apa, coba lagi yuk!';
+qbox.innerHTML=`<div class="done"><span class="pill">Selesai!</span><div class="big">${score}/${Q.length}</div>${stars()}<p>Jawaban benar kamu ${score} dari ${Q.length} soal.</p><button class="btn coral" id="again">Main lagi</button></div>`;return}
+const q=Q[n];face('smile');say.textContent='Pilih jawabanmu!';
+qbox.innerHTML=`<div class="qtop"><span class="pill">Soal ${n+1} dari ${Q.length}</span>${stars()}</div><p class="qq">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div><div class="fb" id="fb" role="status"></div><div class="qnav"></div>`};
+qbox.addEventListener('click',e=>{
+if(e.target.closest('#again')){n=0;score=0;res=[];draw();return}
+if(e.target.closest('#next')){n++;draw();qbox.querySelector('button')?.focus();return}
+const b=e.target.closest('.opt');if(!b||b.disabled)return;
+const q=Q[n],i=+b.dataset.i,ok=i===q[2];res[n]=ok;if(ok)score++;
+qbox.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q[2])o.classList.add('ok');else if(j===i)o.classList.add('no')});
+const fb=document.getElementById('fb');fb.className='fb show '+(ok?'ok':'no');fb.textContent=(ok?'Betul! ':'Belum tepat. ')+q[3];
+qbox.querySelector('.stars').outerHTML=stars();
+face(ok?'wow':'sad');say.textContent=ok?'Yeay, benar!':'Ups, hampir!';
+qbox.querySelector('.qnav').innerHTML=`<button class="btn" id="next">${n<Q.length-1?'Soal berikutnya':'Lihat skor'}</button>`;
+document.getElementById('next').focus({preventScroll:true});});
+draw();
+}
+</script>
+</body>
+</html>
